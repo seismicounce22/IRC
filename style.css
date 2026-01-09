@@ -1,0 +1,409 @@
+/* ================= ROOT & RESET ================= */
+:root {
+    --primary-blue: #1a305e;
+    --secondary-green: #8cc63f;
+    --accent-light: #e8f5e9;
+    --text-dark: #333;
+    --white: #fff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.7;
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes footerFade {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fadeIn 1.2s ease forwards; }
+.slide-up { animation: slideUp 1s ease forwards; }
+.zoom-in { animation: zoomIn 0.8s ease forwards; }
+
+/* ================= HEADER ================= */
+header {
+    background: var(--white);
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo-container img {
+    height: 65px;
+    margin-right: 15px;
+}
+
+.brand-name {
+    color: var(--primary-blue);
+    font-size: 1.2rem;
+}
+
+.tagline {
+    color: var(--secondary-green);
+    font-weight: 600;
+}
+
+/* ================= NAV ================= */
+
+/* 1. Default browser appearance hatane ke liye */
+nav * {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+}
+
+/* 2. Horizontal scrollbar aur extra arrows hide karne ke liye */
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    overflow-x: auto; 
+    padding: 0;
+    margin: 0;
+    scrollbar-width: none; /* Firefox ke liye */
+    -ms-overflow-style: none;  /* IE/Edge ke liye */
+}
+
+/* Chrome, Safari aur Opera ke liye scrollbar hide karein */
+nav ul::-webkit-scrollbar {
+    display: none;
+}
+
+
+nav li {
+    display: inline-block;
+}
+
+/* Agar ye kisi 'input' ya 'select' tag ki wajah se aa raha hai */
+nav * {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+nav ul li {
+    margin-left: 10px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--primary-blue);
+    font-weight: 600;
+    position: relative;
+}
+
+nav ul li a:hover{
+    text-decoration: underline;
+    color: var(--secondary-green);
+    position: relative; /* Line ki positioning ke liye zaroori hai */
+    padding: 5px 0;
+    transition: color 0.3s ease;
+
+}
+nav ul li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: var(--secondary-green);
+    transition: 0.3s;
+}
+@media (max-width: 768px) {
+    nav ul li {
+        margin-left: 12px;    /* pehle zyada hoga */
+    }
+
+    nav ul li a {
+        font-size: 14px;      /* thora chhota */
+    }
+}
+
+nav ul li a:hover::after,
+nav ul li a.active::after {
+    width: 100%;
+}
+
+/* ================= HERO ================= */
+.hero {
+    background: linear-gradient(
+        rgba(26,48,94,0.85),
+        rgba(26,48,94,0.85)
+    ), url("hero-bg.jpg") center/cover no-repeat;
+    height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--white);
+    padding: 0 10%;
+}
+
+.hero h1 {
+    font-size: 3.3rem;
+    margin-bottom: 15px;
+}
+
+.slogan {
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--secondary-green);
+    margin-bottom: 15px;
+}
+
+.hero-subtext {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    font-size: 1.05rem;
+}
+
+/* ================= BUTTONS ================= */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 40px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background: var(--secondary-green);
+    color: var(--white);
+    border: 2px solid var(--secondary-green);
+}
+
+.primary-btn:hover {
+    background: transparent;
+    color: var(--secondary-green);
+    transform: translateY(-3px);
+}
+
+.secondary-btn {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid var(--white);
+    margin-left: 15px;
+}
+
+.secondary-btn:hover {
+    background: var(--white);
+    color: var(--primary-blue);
+    transform: translateY(-3px);
+}
+
+/* ================= SECTIONS ================= */
+.container {
+    max-width: 1100px;
+    margin: 80px auto;
+    padding: 0 20px;
+}
+
+h2 {
+    color: var(--primary-blue);
+    border-bottom: 3px solid var(--secondary-green);
+    display: inline-block;
+    margin-bottom: 25px;
+}
+
+/* ================= GRID / CARDS ================= */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: linear-gradient(145deg, #ffffff, #f1f6ff);
+    padding: 35px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    transition: 0.3s;
+     transition: all 0.35s ease;
+}
+
+.card:hover {
+
+      transform: translateY(-12px);
+    box-shadow:
+        0 15px 45px rgba(26,48,94,0.2),
+        0 0 25px rgba(140,198,63,0.45);
+}
+.card {
+   
+    border: 1px solid rgba(140, 198, 63, 0.25);
+    box-shadow:
+        0 10px 30px rgba(26,48,94,0.12),
+        0 0 0 rgba(140,198,63,0);
+   
+}
+
+.icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+/* ================= CTA ================= */
+.cta-banner {
+    background: var(--accent-light);
+    text-align: center;
+    padding: 60px 10%;
+}
+
+/* ================= FOOTER ================= */
+.site-footer {
+    background: #0b1d3a;
+    color: var(--white);
+    padding: 50px 20px 20px;
+    animation: footerFade 1s ease forwards;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+.footer-box h3,
+.footer-box h4 {
+    margin-bottom: 12px;
+}
+
+.footer-box p {
+    color: #dcdcdc;
+}
+
+.footer-box ul {
+    list-style: none;
+}
+
+.footer-box ul li {
+    margin-bottom: 8px;
+}
+
+.footer-box ul li a {
+    color: #dcdcdc;
+    text-decoration: none;
+}
+
+.footer-box ul li a:hover {
+    color: var(--white);
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+}
+
+.social-links a img {
+    transition: transform 0.3s;
+}
+
+.social-links a:hover img {
+    transform: scale(1.2);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.2);
+    margin-top: 25px;
+    padding-top: 15px;
+    text-align: center;
+}
+
+.footer-credit {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 2.3rem;
+    }
+
+    .secondary-btn {
+        margin-left: 0;
+        margin-top: 15px;
+    }
+}
+@media (max-width: 768px) {
+    .team-grid {
+        grid-template-columns: 1fr !important; /* Force one column */
+        gap: 20px; /* optional spacing */
+        padding: 15px;
+        perspective: none; /* simpler layout on mobile */
+    }
+
+    .flip-card {
+        width: 100% !important;
+        max-width: 100%;
+        margin: 0 auto;
+        height: auto !important;
+    }
+
+    .flip-card-inner {
+        transform: none !important; /* prevent rotation on mobile */
+        height: auto !important;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .flip-card-front, .flip-card-back {
+        height: auto !important;
+        transform: none !important;
+    }
+
+    .member-img {
+        height: 250px !important; /* adjust image height for mobile */
+    }
+}

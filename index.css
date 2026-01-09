@@ -1,0 +1,354 @@
+/* General Layout */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.bg-light { background-color: #f9fbfd; }
+.section-title { text-align: center; margin-bottom: 40px; color: var(--primary-blue); font-size: 2rem; }
+
+/* Grids */
+.grid-two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+.grid-three-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+
+/* Cards Styling */
+.card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.card:hover { transform: translateY(-5px); }
+
+.highlight-card {
+    border-top: 5px solid var(--primary-blue);
+    text-align: center;
+}
+
+/* Approach Section */
+.check-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.check-list li::before {
+    content: "✔";
+    color: #28a745;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+h2{
+    padding: 10px;
+}
+/* Values Styling */
+.value-item {
+    text-align: center;
+    padding: 20px;
+}
+
+.value-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 15px;
+}
+
+/* CTA Banner */
+.cta-banner {
+    background: var(--primary-blue);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.btn-primary {
+    display: inline-block;
+    background: white;
+    color: var(--primary-blue);
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: opacity 0.3s;
+}
+
+.btn-primary:hover { opacity: 0.9; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container { padding: 40px 20px; }
+    .section-title { font-size: 1.6rem; }
+}
+/* Refined Mission & Vision Cards */
+.mission-vision .highlight-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 40px 30px;
+    height: 100%; /* Ensures both cards are same height */
+    border-top: 6px solid var(--primary-blue);
+    background: #ffffff;
+}
+
+/* Image Wrapper for better look */
+.card-icon-wrapper {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #f0f7ff; /* Soft background if image is transparent */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #eef2f6;
+}
+
+.card-icon-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures image doesn't stretch */
+}
+
+.mission-vision h2 {
+    font-size: 1.5rem;
+    color: var(--primary-blue);
+    margin: 10px 0;
+    padding: 0;
+}
+
+/* A decorative line under the heading */
+.card-line {
+    width: 50px;
+    height: 3px;
+    background: #ffcc00; /* Use a secondary/accent color */
+    margin-bottom: 20px;
+    border-radius: 2px;
+}
+
+.mission-vision p {
+    line-height: 1.6;
+    color: #555;
+    font-size: 1.05rem;
+}
+
+/* Grid adjustment for spacing */
+.grid-two-col {
+    gap: 40px;
+}
+/* Hero Section Flexbox */
+.hero-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+/* Typography & Decorations */
+.subheading {
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #ffcc00; /* Accent color */
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin: 0;
+    color: var(--primary-blue);
+}
+
+.title-underline {
+    width: 80px;
+    height: 4px;
+    background: var(--primary-blue);
+    margin: 15px 0 25px 0;
+    border-radius: 2px;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #444;
+    margin-bottom: 20px;
+}
+
+/* Image Styling */
+.floating-img {
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+    animation: float 6s ease-in-out infinite;
+}
+
+/* Subtle Floating Animation */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Responsive for Mobile */
+@media (max-width: 992px) {
+    .hero-flex {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .title-underline {
+        margin: 15px auto 25px auto;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+}
+/* Container jo extra cards ko hide karega */
+.marquee-container {
+    overflow: hidden;
+    padding: 30px 0;
+    position: relative;
+    width: 100%;
+}
+
+/* Track jo move karega */
+.values-track {
+    display: flex;
+    width: calc(300px * 8); /* Card width * total cards (Original + Duplicates) */
+    animation: scroll 25s linear infinite;
+}
+
+/* Mouse hover par ruk jaye */
+.marquee-container:hover .values-track {
+    animation-play-state: paused;
+}
+
+.value-item {
+    flex: 0 0 300px; /* Har card ki fixed width */
+    margin: 0 15px;
+    background: #fff;
+    padding: 30px 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    border-bottom: 4px solid var(--secondary-green);
+}
+
+.value-icon-circle {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.value-item h3 {
+    color: var(--primary-blue);
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.value-item p {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.4;
+}
+
+/* Animation Keyframes */
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(calc(-300px * 5)); /* Original cards ki total width */
+    }
+}
+.card {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden; /* Image corners round karne ke liye */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    text-align: center;
+    padding: 0 0 30px 0; /* Neeche se padding, top image cover karegi */
+}
+
+.card-img-wrapper {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card:hover .card-img-wrapper img {
+    transform: scale(1.1);
+}
+
+.card h3 {
+    color: var(--primary-blue);
+    padding: 0 20px;
+}
+
+.card p {
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    color: #555;
+}
+@media (max-width: 768px) {
+    .team-grid {
+        grid-template-columns: 1fr !important; /* Force one column */
+        gap: 20px; /* optional spacing */
+        padding: 15px;
+        perspective: none; /* simpler layout on mobile */
+    }
+
+    .flip-card {
+        width: 100% !important;
+        max-width: 100%;
+        margin: 0 auto;
+        height: auto !important;
+    }
+
+    .flip-card-inner {
+        transform: none !important; /* prevent rotation on mobile */
+        height: auto !important;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .flip-card-front, .flip-card-back {
+        height: auto !important;
+        transform: none !important;
+    }
+
+    .member-img {
+        height: 250px !important; /* adjust image height for mobile */
+    }
+}

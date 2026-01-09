@@ -1,0 +1,285 @@
+/* --- Team Section Styles --- */
+:root {
+    --primary-blue: #1a305e;
+    --secondary-green: #8cc63f;
+}
+
+/* Hero Section */
+.team-hero {
+    padding: 120px 20px 80px;
+    background: linear-gradient(to bottom, #f9fbff, #ffffff);
+}
+
+/* Intro Text */
+.team-intro-text {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto 60px;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.main-description {
+    font-size: 1.2rem;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* Stats Bar */
+.stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.stat-item {
+    background: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border: 1px solid var(--secondary-green);
+    color: var(--primary-blue);
+    font-size: 0.9rem;
+}
+
+.stat-item strong {
+    color: var(--secondary-green);
+}
+
+/* Team Grid */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+    perspective: 1000px; /* For flip effect */
+}
+
+/* Flip Card Container */
+.flip-card {
+    background-color: transparent;
+    width: 100%;
+    height: 450px;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border-radius: 20px;
+}
+
+/* Flip on Hover */
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Front & Back Sides */
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* Front Side */
+.flip-card-front {
+    background-color: #fff;
+    color: black;
+}
+
+.flip-card-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.front-info {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: linear-gradient(transparent, var(--primary-blue));
+    padding: 20px;
+    color: white;
+}
+
+/* Back Side */
+.flip-card-back {
+    background: var(--primary-blue);
+    color: white;
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.back-designation {
+    color: var(--secondary-green);
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.back-bio {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.contact-btn {
+    padding: 10px 25px;
+    background: var(--secondary-green);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.contact-btn:hover {
+    background: white;
+    color: var(--primary-blue);
+}
+
+/* Member Info for non-flip cards (optional) */
+.member-info {
+    padding: 30px;
+    text-align: center;
+}
+
+.member-info h3 {
+    color: var(--primary-blue);
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.designation {
+    color: var(--secondary-green);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.experience-tag {
+    background: #f0f4f8;
+    padding: 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    color: #444;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--primary-blue);
+}
+
+.bio {
+    color: #666;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.expertise-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--secondary-green);
+    color: white;
+    padding: 6px 15px;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Hover Effects */
+.team-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--secondary-green);
+}
+
+.member-img img {
+    transition: transform 0.5s ease;
+}
+
+.team-card:hover .member-img img {
+    transform: scale(1.05);
+}
+
+/* --- Mobile Responsive --- */
+@media (max-width: 768px) {
+    .team-intro-text {
+        padding: 0 15px;
+    }
+    .main-description {
+        font-size: 1.1rem;
+    }
+
+    .team-grid {
+        grid-template-columns: 1fr !important; /* One card per row */
+        gap: 20px;
+        padding: 15px;
+        perspective: none; /* Disable 3D on mobile */
+    }
+
+    .flip-card {
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .flip-card-inner {
+        height: auto;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+        height: auto;
+    }
+
+    .member-img {
+        height: 300px;
+    }
+}
+@media (max-width: 768px) {
+    .team-grid {
+        grid-template-columns: 1fr !important; /* Force one column */
+        gap: 20px; /* optional spacing */
+        padding: 15px;
+        perspective: none; /* simpler layout on mobile */
+    }
+
+    .flip-card {
+        width: 100% !important;
+        max-width: 100%;
+        margin: 0 auto;
+        height: auto !important;
+    }
+
+    .flip-card-inner {
+        transform: none !important; /* prevent rotation on mobile */
+        height: auto !important;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .flip-card-front, .flip-card-back {
+        height: auto !important;
+        transform: none !important;
+    }
+
+    .member-img {
+        height: 250px !important; /* adjust image height for mobile */
+    }
+}
